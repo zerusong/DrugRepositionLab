@@ -1,0 +1,15 @@
+﻿药物重定位实验室 · Windows 计算版
+关闭上次启动的服务，再双击“启动计算版.cmd”。用浏览器打开启动窗口显示的本机地址。
+1 把小分子 SDF 和受体 PDB 或刚性受体 PDBQT 放进 raw。点击刷新并选择文件。每份 SDF 读取首个分子。
+2 读取分子、运行预测。点击排名行进入疾病线索，支持多个靶点及英文适应证关键词。参考库为 2020-03-24 版 Drug Repurposing Hub，覆盖有限。Corsello 等 DOI 10.1038/nm.4306。仅供非商业教学研究。
+3 自行确认受体的物种、结构、口袋与靶点匹配。选择蛋白链及需保留的离子或辅因子，定位配体自动移除。没有共晶配体时输入经确认的中心。PDB 仅处理第一模型、空或 A 交替位置。复杂体系建议自备刚性受体 PDBQT。
+4 配体需为单一小分子，事先确认盐型、立体化学及质子化状态。默认保留 SDF 电荷，ETKDGv3 重建构象，MMFF94 或 UFF 优化。特殊残基、金属配位、共价体系不保证适用。检查制备日志及受体文件。
+5 点击制备，再运行 Vina。每次任务单独保存到 results。构象表列出最近重原子距离。可选参照必须为同一受体坐标系、同一配体且同电荷的实验 SDF。不会自动跨蛋白叠合。无参照则不报告晶体 RMSD。不同受体、阳性对照及回对接请分别运行。文献页只生成检索链接。
+6 命令行默认读取 raw/drug.sdf。示例
+.\py\python.exe source.py drug
+.\py\python.exe predict\rank.py drug
+.\py\python.exe source.py pdb
+.\py\python.exe dock\prep.py
+.\py\python.exe dock\check.py 任务编号 --run
+命令行排名保存在 predict 下带时间的 CSV。历史案例和旧程序在 backup_ 开头的目录。
+软件与许可见 py/RUNTIME.txt 和 licenses。AutoDock Vina 引用 DOI 10.1002/jcc.21334 和 10.1021/acs.jcim.1c00203。
